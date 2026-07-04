@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NoLazyness Pro - Core Matrix</title>
+    <!-- Core Application Links -->
+    <link rel="manifest" href="manifest.json">
+    <script src="https://tailwindcss.com"></script>
+    <style>
+        @keyframes extreme-shake {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            10% { transform: translate(-3px, -3px) rotate(-1deg); }
+            20% { transform: translate(3px, 3px) rotate(1deg); }
+            30% { transform: translate(-4px, 2px) rotate(-2deg); }
+            40% { transform: translate(4px, -2px) rotate(2deg); }
+            50% { transform: translate(-3px, 3px) rotate(0deg); }
+            60% { transform: translate(3px, -3px) rotate(1deg); }
+        }
+        @keyframes pulse-red {
+            0%, 100% { border-color: #334155; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
+            50% { border-color: #ef4444; box-shadow: 0 0 25px rgba(239, 68, 68, 0.4); background: rgba(220, 38, 38, 0.05); }
+        }
+        .screaming-mode {
+            animation: extreme-shake 0.15s linear infinite;
+        }
+        .alarm-card-active {
+            animation: pulse-red 0.8s ease-in-out infinite;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #ef4444;
+            border-radius: 99px;
+        }
+    </style>
+</head>
+<body class="bg-[#030712] text-slate-100 min-h-screen font-sans flex flex-col justify-between items-center p-3 sm:p-4 selection:bg-rose-500/30">
+
+    <!-- Top Advertisement Banner Layer -->
+    <div class="w-full max-w-md my-1">
+        <!-- GOOGLE ADSENSE BANNER CONTAINER -->
+        <div class="w-full bg-[#0b0f19] border border-dashed border-slate-800 text-center py-2 rounded-xl text-[9px] text-slate-600 font-mono tracking-widest">
+            ADVERTISEMENT BANNER RESERVED SLOT [HEADER_PROP_GRID]
+        </div>
+    </div>
+
+    <!-- Main Dynamic Application Container -->
+    <div id="appContainer" class="w-full max-w-md bg-[#0b0f19] border border-[#1e293b] rounded-[32px] p-5 sm:p-6 space-y-6 shadow-2xl relative transition-all duration-100">
+        
+        <!-- Premium Branded Header Status Node -->
+        <div class="flex justify-between items-start border-b border-[#1e293b] pb-4">
+            <div>
+                <h1 class="text-2xl font-black tracking-tighter bg-gradient-to-r from-red-500 via-amber-500 to-rose-500 bg-clip-text text-transparent">⚡ NOLAZYNESS</h1>
+                <p id="systemSubtitle" class="text-[9px] text-emerald-400 font-bold uppercase tracking-widest mt-1">PRO PRODUCTION MATRIX ACTIVE</p>
+            </div>
+            <div class="text-right space-y-1">
+                <span id="streakDisplay" class="bg-red-500/10 text-red-400 text-[10px] font-black px-2.5 py-1 rounded-full border border-red-500/20 block tracking-wide">STREAK: 🔥 0 DAYS</span>
+                <span id="tokenDisplay" class="text-xs font-black text-amber-400 block">🪙 0 BLOOD CREDITS</span>
+            </div>
+        </div>
+
+        <!-- Onboarding Component Engine Initialization Alert -->
+        <div id="audioAuthBanner" class="p-3.5 bg-amber-500/5 border border-amber-500/20 rounded-2xl flex flex-col items-center text-center space-y-2">
+            <p class="text-[10px] text-amber-400 font-bold uppercase tracking-wider">⚠️ System Engine Requires Initialization</p>
+            <button onclick="authorizeAudioEngine()" class="w-full py-2 bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-black text-xs rounded-xl shadow-lg transition transform active:scale-95 uppercase tracking-widest">Arm Alarm Drivers</button>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="flex gap-1.5 p-1 bg-[#030712] border border-[#1e293b] rounded-xl">
+            <button id="navBtnTasks" onclick="switchView('tasks')" class="w-1/2 py-2.5 text-xs font-black rounded-lg transition tracking-widest bg-[#1e293b] text-red-400">1. CORE ROUTINES</button>
+            <button id="navBtnHabits" onclick="switchView('habits')" class="w-1/2 py-2.5 text-xs font-black rounded-lg transition tracking-widest text-slate-400 hover:text-slate-200">2. METRICS & VAULT</button>
+        </div>
+
+        <!-- VIEW 1: TASK BUILDER & CHRONO TRACKER -->
+        <div id="viewTasks" class="space-y-5">
+            
+            <!-- Custom Task Setter Interactive Terminal -->
+            <div class="bg-[#030712] border border-[#1e293b] rounded-2xl p-4 space-y-3">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest">Custom Threat Timer</h3>
+                    <button onclick="clearAllAppTasks()" class="text-[9px] bg-red-500/10 text-red-400 border border-red-500/20 px-1.5 py-0.5 rounded font-bold hover:bg-red-500/20 transition uppercase">Clear All</button>
+                </div>
+                <div class="space-y-2">
+                    <input type="text" id="customTaskTitle" placeholder="What task must you execute?" class="w-full bg-[#0b0f19] border border-[#1e293b] rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-red-500/50 placeholder:text-slate-600 transition">
+                    
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="text-[9px] text-slate-500 font-bold block mb-1 uppercase">Siren Delay (Minutes)</label>
+                            <input type="number" id="customTaskMinutes" value="10" min="1" class="w-full bg-[#0b0f19] border border-[#1e293b] rounded-xl px-3 py-2 text-xs font-bold text-slate-200 focus:outline-none focus:border-red-500/50">
+                        </div>
+                        <div class="flex items-end">
+                            <button onclick="deployCustomUserTask()" class="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-950 font-black text-xs rounded-xl transition uppercase tracking-wider">Arm Threat</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active List Engine -->
+            <div class="space-y-2.5">
+                <div class="flex justify-between items-center text-xs font-black text-slate-500 tracking-wider">
+                    <span>ACTIVE SCHEDULE FUSE POOL</span>
+                    <span class="text-red-500 font-bold uppercase text-[10px]">Tick circle to clear</span>
+                </div>
+                <div id="taskFeedContainer" class="space-y-2 max-h-56 overflow-y-auto pr-1 custom-scrollbar">
+                    <!-- Dynamic tasks generate here via script execution -->
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 2: RPG VITALITY, EXPENDITURE CATEGORIES, HABITS -->
+        <div id="viewHabits" class="space-y-5 hidden">
+            
+            <!-- Character State Gamification Grid -->
+            <div class="bg-[#030712] border border-[#1e293b] rounded-2xl p-4 space-y-3">
+                <div class="flex justify-between items-center text-[10px] font-black text-slate-400 tracking-wider">
+                    <span>BIO-CHARACTER LIFE POOL</span>
+                    <span id="playerStatus" class="text-emerald-400">STATUS: INITIALIZED</span>
+                </div>
+                <div class="space-y-1">
+                    <div class="flex justify-between text-xs font-black">
+                        <span class="text-rose-500">❤️ VITALITY GAUGES (HP)</span>
+                        <span id="hpValue">100 / 100</span>
+                    </div>
+                    <div class="w-full bg-slate-900 h-2.5 rounded-full overflow-hidden border border-slate-800">
+                        <div id="hpFill" class="bg-gradient-to-r from-red-600 via-amber-500 to-emerald-400 h-full w-full transition-all duration-300"></div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2 text-center pt-1">
+                    <div class="bg-[#0b0f19] border border-[#1e293b] p-2 rounded-xl">
+                        <span class="text-[9px] text-slate-500 block font-black uppercase">Morning Weight</span>
+                        <input type="number" id="weightInput" value="80" onchange="syncWeightData()" class="w-full bg-transparent text-center text-xs font-black text-slate-200 focus:outline-none mt-0.5">
+                        <span class="text-[8px] text-slate-600 block">Target: 72.0 kg</span>
+                    </div>
+                    <div class="bg-[#0b0f19] border border-[#1e293b] p-2 rounded-xl flex flex-col justify-center">
+                        <span class="text-[9px] text-slate-500 block font-black uppercase">Timeline Limit</span>
+                        <span class="text-xs font-black text-amber-400 mt-0.5">84 Days Rem.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Macro Budget and Expense Aggregator Overview -->
+            <div class="grid grid-cols-2 gap-3">
+                <div onclick="logNutrition(500)" class="bg-[#030712] border border-[#1e293b] rounded-2xl p-3.5 space-y-1 cursor-pointer hover:border-orange-500/30 transition group">
+                    <span class="text-[9px] text-slate-500 font-black block uppercase tracking-wide">Calorie Ceiling</span>
+                    <div class="text-base font-black text-orange-400" id="caloriesDisplay">0 / 2000</div>
+                    <span class="text-[8px] text-slate-600 block uppercase group-hover:text-slate-400">+500 Cal Quick Inject</span>
+                </div>
+                <div class="bg-[#030712] border border-[#1e293b] rounded-2xl p-3.5 space-y-1">
